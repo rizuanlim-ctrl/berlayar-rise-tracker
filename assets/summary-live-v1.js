@@ -26,19 +26,19 @@ const style=document.createElement('style');style.textContent=`
 #berlayar-summary-modal th{background:#e5eee7;font-weight:800}
 #berlayar-summary-modal th:first-child{width:18px}
 #berlayar-summary-modal thead th{position:sticky;top:0;z-index:1}
-#berlayar-summary-modal td.available{background:#9cddba;color:#0b4930}
-#berlayar-summary-modal td.taken{background:#f0a4c4;color:#651b3c}
+#berlayar-summary-modal td.available{background:#fff;color:#0f172a}
+#berlayar-summary-modal td.taken{background:#334155;color:#fff}
 #berlayar-summary-modal td.unverified{background:#cbd2dc;color:#202b3b}
-#berlayar-summary-modal td button{font:inherit;font-weight:700;color:inherit;background:transparent;border:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
+#berlayar-summary-modal td button{font:inherit;font-family:Arial,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1;color:inherit!important;background:transparent;border:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
 #berlayar-summary-modal td button:focus-visible{outline:2px solid #163f2b;outline-offset:-2px}
 #berlayar-summary-modal .bs-unit-info{flex:none;min-height:20px;font-size:13px;line-height:1.4}
 #berlayar-summary-modal .bs-legend{flex:none;font-size:12px;display:flex;gap:14px;align-items:center}
 #berlayar-summary-modal .bs-legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #769581}
-#berlayar-summary-modal .bs-legend .available:before{background:#9cddba}
-#berlayar-summary-modal .bs-legend .taken:before{background:#f0a4c4}
+#berlayar-summary-modal .bs-legend .available:before{background:#fff;border-color:#334155}
+#berlayar-summary-modal .bs-legend .taken:before{background:#334155;border-color:#94a3b8}
 html[data-tracker-theme=dark] #berlayar-summary-modal .bs-room-tabs,html[data-tracker-theme=dark] #berlayar-summary-modal .bs-body{background:#14271e;color:#e2eee6}
 html[data-tracker-theme=dark] #berlayar-summary-modal button[aria-pressed=true]{background:#38634a;color:#fff}
-@media(max-width:600px){#berlayar-summary-modal .bs-head{padding:8px 10px}#berlayar-summary-modal .bs-head h2{font-size:18px}#berlayar-summary-modal .bs-room-tabs{padding:6px 8px}#berlayar-summary-modal .bs-body{padding:0 8px 6px;gap:5px}#berlayar-summary-modal .bs-block-tabs{gap:4px}#berlayar-summary-modal .bs-block-tabs button{flex:1 1 28%;min-height:34px;padding:4px 6px;font-size:12px}#berlayar-summary-modal .bs-quota,#berlayar-summary-modal .bs-stats{font-size:12px}#berlayar-summary-modal .bs-unit-info{font-size:12px}}
+@media(max-width:600px){#berlayar-summary-modal .bs-head{padding:4px 8px;gap:4px}#berlayar-summary-modal .bs-head h2{font-size:18px}#berlayar-summary-modal .bs-room-tabs{padding:3px 8px}#berlayar-summary-modal .bs-body{padding:0 3px 4px;gap:3px}#berlayar-summary-modal .bs-block-tabs{gap:4px}#berlayar-summary-modal .bs-block-tabs button{flex:1 1 28%;min-height:34px;padding:4px 6px;font-size:12px}#berlayar-summary-modal .bs-quota,#berlayar-summary-modal .bs-stats{font-size:12px}#berlayar-summary-modal .bs-unit-info{font-size:12px}}
 
 #berlayar-summary-modal .bs-all-blocks{display:grid;grid-template-columns:repeat(var(--blocks),minmax(0,1fr));gap:8px;flex:1;min-height:0;overflow:hidden}
 #berlayar-summary-modal .bs-block-panel{display:flex;flex-direction:column;min-width:0;min-height:0;gap:4px}
@@ -47,7 +47,15 @@ html[data-tracker-theme=dark] #berlayar-summary-modal button[aria-pressed=true]{
 #berlayar-summary-modal .bs-block-quota{font-size:16px;min-height:40px;line-height:1.25;text-align:center;display:flex;align-items:flex-start;justify-content:center;align-content:flex-start;flex-wrap:wrap;gap:4px}#berlayar-summary-modal .bs-ethnic-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:5px;padding:3px 5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}#berlayar-summary-modal .bs-ethnic-m{background:#e2f3e7;color:#16834a}#berlayar-summary-modal .bs-ethnic-c{background:#fce5e5;color:#c62828}#berlayar-summary-modal .bs-ethnic-io{background:#fff0cc;color:#925c00}html[data-tracker-theme=dark] #berlayar-summary-modal .bs-ethnic-m{background:#174b31;color:#b8f0cc}html[data-tracker-theme=dark] #berlayar-summary-modal .bs-ethnic-c{background:#5a252b;color:#ffc4c4}html[data-tracker-theme=dark] #berlayar-summary-modal .bs-ethnic-io{background:#59401a;color:#ffe1a0}
 #berlayar-summary-modal .bs-gap{background:#e6eae7;color:#718077}
 #berlayar-summary-modal .bs-legend small{font-size:inherit}
-@media(max-width:700px){#berlayar-summary-modal .bs-all-blocks{gap:3px}#berlayar-summary-modal .bs-block-panel h3{font-size:10px}#berlayar-summary-modal .bs-block-count,#berlayar-summary-modal .bs-block-quota{font-size:10px}#berlayar-summary-modal .bs-block-quota{min-height:40px;gap:2px}#berlayar-summary-modal .bs-ethnic-badge{padding:2px 3px;font-size:9px}#berlayar-summary-modal th:first-child{width:10px}#berlayar-summary-modal .bs-legend{font-size:9px;gap:6px}}
+#berlayar-summary-modal .bs-legend :is(.available,.taken){background:transparent!important;color:inherit!important;border:0!important;white-space:nowrap}
+#berlayar-summary-modal .bs-legend{flex-wrap:wrap;gap:3px 12px}
+#berlayar-summary-modal .bs-grid table{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
+#berlayar-summary-modal .bs-grid td button:focus-visible{outline-color:currentColor}
+#berlayar-summary-modal .bs-grid td button .bs-short{display:none}
+#berlayar-summary-modal .bs-grid.bs-compact td button .bs-full{display:none}
+#berlayar-summary-modal .bs-grid.bs-compact td button .bs-short{display:inline}
+#berlayar-summary-modal .bs-compact-note[hidden]{display:none}
+@media(max-width:700px){#berlayar-summary-modal .bs-all-blocks{gap:3px}#berlayar-summary-modal .bs-block-panel h3{font-size:10px}#berlayar-summary-modal .bs-block-count,#berlayar-summary-modal .bs-block-quota{font-size:10px}#berlayar-summary-modal .bs-block-quota{min-height:32px;gap:2px}#berlayar-summary-modal .bs-ethnic-badge{padding:2px 3px;font-size:9px}#berlayar-summary-modal th:first-child{width:10px}#berlayar-summary-modal .bs-legend{font-size:9px;gap:6px}}
 `;document.head.append(style);
 const modal=document.createElement('section');modal.id='berlayar-summary-modal';modal.hidden=true;modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Berlayar Rise selection summary');
 modal.innerHTML='<div class="bs-head"><h2>Berlayar Rise · Summary</h2><button type="button" id="berlayar-summary-close">Close ✕</button></div><nav class="bs-room-tabs" aria-label="Summary room type">'+rooms.map(r=>'<button type="button" data-room="'+r+'" aria-pressed="'+(r===activeRoom)+'">'+label(r)+'</button>').join('')+'</nav><div class="bs-body">Loading live records…</div>';document.body.append(modal);
@@ -55,7 +63,30 @@ modal.querySelector('.bs-room-tabs').onclick=event=>{const room=event.target.dat
 modal.querySelector('.bs-body').onclick=event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.unit){selectedUnit=button.dataset.unit;showUnitInfo();}};
 modal.querySelector('#berlayar-summary-close').onclick=()=>{opened=false;modal.hidden=true;document.body.style.overflow='';if(new URLSearchParams(location.search).has('summary')){const clean=new URL(location.href);clean.searchParams.delete('summary');history.replaceState(history.state,'',clean.pathname+clean.search+clean.hash);}document.getElementById('berlayar-summary-open')?.focus();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)modal.querySelector('#berlayar-summary-close').click()});
-function fitGrid(){if(!opened)return;modal.querySelectorAll('.bs-grid').forEach(grid=>{const count=Number(grid.dataset.rows),cols=Number(grid.dataset.cols);const row=Math.max(1,Math.floor((grid.clientHeight-2)/count));const cellWidth=Math.max(1,(grid.clientWidth-21)/cols);grid.style.setProperty('--fit-row',row+'px');grid.style.setProperty('--fit-font',Math.max(3,Math.min(12,row-2,cellWidth/4.1))+'px');});}
+function fitGrid(){
+ if(!opened)return;
+ const grids=[...modal.querySelectorAll('.bs-grid')];
+ if(!grids.length)return;
+ const ctx=document.createElement('canvas').getContext('2d');
+ ctx.font='800 100px Arial';
+ const widthRatio=ctx.measureText('88-888').width/100;
+ const shortRatio=ctx.measureText('888').width/100;
+ let compact=false;
+ for(const grid of grids){
+  const rows=Number(grid.dataset.rows),cols=Number(grid.dataset.cols);
+  const row=Math.max(1,Math.floor((grid.clientHeight-2)/rows));
+  const floorWidth=parseFloat(getComputedStyle(grid.querySelector('th')).width)||10;
+  const cellWidth=Math.max(1,(grid.clientWidth-floorWidth-2)/cols);
+  const fullSize=Math.min(15,row-1,(cellWidth-1)/widthRatio);
+  const short=(cellWidth-1)/widthRatio<8 && cellWidth>=5;
+  compact ||= short;
+  grid.classList.toggle('bs-compact',short);
+  grid.style.setProperty('--fit-row',row+'px');
+  grid.style.setProperty('--fit-font',Math.max(1,short?Math.min(15,row-1,(cellWidth-1)/shortRatio):fullSize)+'px');
+ }
+ const note=modal.querySelector('.bs-compact-note');
+ if(note&&note.hidden===compact){note.hidden=!compact;requestAnimationFrame(fitGrid);}
+}
 new ResizeObserver(fitGrid).observe(modal);
 function showUnitInfo(){const target=modal.querySelector('.bs-unit-info');if(!target)return;const u=selectedUnit&&effective(snapshot.state).find(u=>u.id===selectedUnit);target.textContent=u?'Block '+u.block+' · #'+u.unit+' · '+u.status+' · $'+Number(u.price).toLocaleString('en-SG'):'Tap a unit for its price and status.';}
 function mountButton(){
@@ -95,6 +126,6 @@ const all=effective(snapshot.state),group=all.filter(u=>u.room===activeRoom),blo
 modal.querySelectorAll('.bs-room-tabs button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.room===activeRoom)));
 const reportedDropouts=snapshot.state.progress?.[activeRoom]?.dropouts;const dropoutDisplay=Number.isInteger(reportedDropouts)&&reportedDropouts>=0?String(reportedDropouts):'Pending';
 body.innerHTML='<div class="bs-stats"><span>'+label(activeRoom)+' · Selected: '+taken+'</span><span>Total dropouts: '+dropoutDisplay+'</span><span>Remaining: '+(group.length-taken)+'</span><span>Total: '+group.length+'</span></div><div class="bs-all-blocks" style="--blocks:'+blocks.length+'">'+blocks.map(block=>{const rows=group.filter(u=>u.block===block),stacks=[...new Set(rows.map(u=>String(u.stack)))].sort((a,b)=>Number(a)-Number(b)),quotas=races.map(r=>{const q=quota(snapshot.state,all,activeRoom,block,r);const code=r==='Malay'?'M':r==='Chinese'?'C':'I/O',cls=r==='Malay'?'m':r==='Chinese'?'c':'io';return '<span class="bs-ethnic-badge bs-ethnic-'+cls+'" aria-label="'+esc(r)+' quota remaining '+esc(q.remaining??'unknown')+'">'+code+': '+esc(q.remaining??'—')+'</span>';}).join('');
-return '<section class="bs-block-panel"><h3>Block '+block+'</h3><div class="bs-block-count">'+rows.filter(u=>u.status==='Taken').length+' selected</div><div class="bs-block-quota" title="Ethnic quota remaining">'+quotas+'</div><div class="bs-grid" data-rows="'+(floors.length+1)+'" data-cols="'+stacks.length+'" style="--rows:'+(floors.length+1)+'"><table aria-label="'+label(activeRoom)+' Block '+block+' unit availability"><thead><tr><th>Fl</th>'+stacks.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+floors.map(f=>'<tr><th scope="row">'+f+'</th>'+stacks.map(s=>{const u=rows.find(u=>u.floor===f&&String(u.stack)===s);if(!u)return '<td class="bs-gap">—</td>';const cls=u.status==='Taken'?'taken':u.status==='Available'?'available':'unverified',info='Block '+block+' · #'+u.unit+' · '+u.status+' · $'+Number(u.price).toLocaleString('en-SG');return '<td class="'+cls+'"><button type="button" data-unit="'+esc(u.id)+'" title="'+esc(info)+'" aria-label="'+esc(info)+'">'+esc(u.unit)+'</button></td>';}).join('')+'</tr>').join('')+'</tbody></table></div></section>';}).join('')+'</div><div class="bs-unit-info" aria-live="polite"></div><div class="bs-legend"><span class="available">Available</span><span class="taken">Taken</span><small>M / C / I/O = ethnic quota remaining</small></div>';showUnitInfo();requestAnimationFrame(fitGrid);}
+return '<section class="bs-block-panel"><h3>Block '+block+'</h3><div class="bs-block-count">'+rows.filter(u=>u.status==='Taken').length+' selected</div><div class="bs-block-quota" title="Ethnic quota remaining">'+quotas+'</div><div class="bs-grid" data-rows="'+(floors.length+1)+'" data-cols="'+stacks.length+'" style="--rows:'+(floors.length+1)+'"><table aria-label="'+label(activeRoom)+' Block '+block+' unit availability"><thead><tr><th>Fl</th>'+stacks.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+floors.map(f=>'<tr><th scope="row">'+f+'</th>'+stacks.map(s=>{const u=rows.find(u=>u.floor===f&&String(u.stack)===s);if(!u)return '<td class="bs-gap">—</td>';const cls=u.status==='Taken'?'taken':u.status==='Available'?'available':'unverified',info='Block '+block+' · #'+u.unit+' · '+u.status+' · $'+Number(u.price).toLocaleString('en-SG');return '<td class="'+cls+'"><button type="button" data-unit="'+esc(u.id)+'" title="'+esc(info)+'" aria-label="'+esc(info)+'"><span class="bs-full">'+esc(u.unit)+'</span><span class="bs-short" aria-hidden="true">'+esc(s)+'</span></button></td>';}).join('')+'</tr>').join('')+'</tbody></table></div></section>';}).join('')+'</div><div class="bs-unit-info" aria-live="polite"></div><div class="bs-legend"><span class="available">Available</span><span class="taken">Taken</span><small>M / C / I/O = ethnic quota remaining</small><small class="bs-compact-note" hidden>Compact: floor + stack = unit</small></div>';showUnitInfo();requestAnimationFrame(fitGrid);}
 async function refresh(force=false){try{const response=await fetch(API,{cache:'no-store'});if(!response.ok)throw Error('Live service unavailable');const data=await response.json();if(!data.state?.overrides||!data.state?.quotas)throw Error('Invalid records');if(force||data.revision!==revision){snapshot=data;revision=data.revision;render()}document.dispatchEvent(new CustomEvent('berlayar-tracker-summary-refreshed',{detail:{revision}}))}catch(e){if(opened)console.warn('Summary refresh failed:',e)}}
 new MutationObserver(mountButton).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});mountButton();refresh();setInterval(()=>refresh(),15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)});
