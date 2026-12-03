@@ -83,16 +83,16 @@ function makeCanvasFromSummary(){
   const cells=[headers,...[...table.querySelectorAll('tbody tr')].map(tr=>[...tr.children].map(td=>({text:(td.querySelector('.bs-full')||td).textContent.trim(),cls:td.className})))];
   cells.forEach((row,j)=>row.forEach((c,k)=>{
    const cell=typeof c==='string'?{text:c,cls:'header'}:c;
-   const bg=cell.cls.includes('taken')?'#475569':cell.cls.includes('available')?'#ffffff':cell.cls.includes('unverified')?'#cbd2dc':cell.cls.includes('bs-gap')?'#e6eae7':'#e5eee7';
+   const bg=cell.cls.includes('taken')?'#786552':cell.cls.includes('available')?'#DCEBE8':cell.cls.includes('unverified')?'#cbd2dc':cell.cls.includes('bs-gap')?'#e6eae7':'#e5eee7';
    ctx.fillStyle=bg;ctx.fillRect(left+k*cellW,tableTop+j*rowH,cellW,rowH);
-   ctx.strokeStyle=cell.cls.includes('taken')?'#94a3b8':cell.cls.includes('available')?'#334155':'#a9c2b3';ctx.lineWidth=1;ctx.strokeRect(left+k*cellW,tableTop+j*rowH,cellW,rowH);
-   const tone=cell.cls.includes('taken')?'#ffffff':'#0f172a';
+   ctx.strokeStyle=cell.cls.includes('taken')?'#C5B6A5':cell.cls.includes('available')?'#618C85':'#a9c2b3';ctx.lineWidth=1;ctx.strokeRect(left+k*cellW,tableTop+j*rowH,cellW,rowH);
+   const tone=cell.cls.includes('taken')?'#ffffff':cell.cls.includes('available')?'#214B45':'#0f172a';
    drawText(ctx,cell.text, left+(k+.5)*cellW,tableTop+(j+.5)*rowH,cellW-3,k===0?Math.max(9,size-1):size,tone,800,'center');
   }));
  }
  drawText(ctx,'Tap a unit on the live tracker for price and status.',pad,footerY,W-pad*2,23,'#35543f',500);
- rounded(ctx,pad,footerY+27,25,23,0,'#ffffff','#334155');drawText(ctx,'Available',pad+36,footerY+40,180,21,'#35543f');
- rounded(ctx,pad+220,footerY+27,25,23,0,'#475569','#94a3b8');drawText(ctx,'Taken',pad+256,footerY+40,150,21,'#35543f');
+ rounded(ctx,pad,footerY+27,25,23,0,'#DCEBE8','#618C85');drawText(ctx,'Available',pad+36,footerY+40,180,21,'#35543f');
+ rounded(ctx,pad+220,footerY+27,25,23,0,'#786552','#C5B6A5');drawText(ctx,'Taken',pad+256,footerY+40,150,21,'#35543f');
  drawText(ctx,'M / C / I/O = ethnic quota remaining',pad+420,footerY+40,W-pad-430,21,'#35543f');
  drawText(ctx,'Community-recorded data · Verify official availability with HDB · berlayar-rise-tracker.vercel.app',pad,footerY+79,W-2*pad,16,'#5b715f');
  return {canvas,room};

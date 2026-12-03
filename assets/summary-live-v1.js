@@ -26,16 +26,16 @@ const style=document.createElement('style');style.textContent=`
 #berlayar-summary-modal th{background:#e5eee7;font-weight:800}
 #berlayar-summary-modal th:first-child{width:18px}
 #berlayar-summary-modal thead th{position:sticky;top:0;z-index:1}
-#berlayar-summary-modal td.available{background:#fff;color:#0f172a}
-#berlayar-summary-modal td.taken{background:#475569;color:#fff}
+#berlayar-summary-modal td.available{background:#DCEBE8;color:#214B45}
+#berlayar-summary-modal td.taken{background:#786552;color:#fff}
 #berlayar-summary-modal td.unverified{background:#cbd2dc;color:#202b3b}
-#berlayar-summary-modal td button{font:inherit;font-family:Arial,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1;color:inherit!important;background:transparent;border:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
+#berlayar-summary-modal td button{font:inherit;font-family:Arial,sans-serif;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1;color:inherit!important;background:transparent;border:0;width:100%;height:100%;min-height:0;padding:0;cursor:pointer}
 #berlayar-summary-modal td button:focus-visible{outline:2px solid #163f2b;outline-offset:-2px}
 #berlayar-summary-modal .bs-unit-info{flex:none;min-height:20px;font-size:13px;line-height:1.4}
 #berlayar-summary-modal .bs-legend{flex:none;font-size:12px;display:flex;gap:14px;align-items:center}
 #berlayar-summary-modal .bs-legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #769581}
-#berlayar-summary-modal .bs-legend .available:before{background:#fff;border-color:#334155}
-#berlayar-summary-modal .bs-legend .taken:before{background:#475569;border-color:#94a3b8}
+#berlayar-summary-modal .bs-legend .available:before{background:#DCEBE8;border-color:#618C85}
+#berlayar-summary-modal .bs-legend .taken:before{background:#786552;border-color:#C5B6A5}
 html[data-tracker-theme=dark] #berlayar-summary-modal .bs-room-tabs,html[data-tracker-theme=dark] #berlayar-summary-modal .bs-body{background:#14271e;color:#e2eee6}
 html[data-tracker-theme=dark] #berlayar-summary-modal button[aria-pressed=true]{background:#38634a;color:#fff}
 @media(max-width:600px){#berlayar-summary-modal .bs-head{padding:4px 8px;gap:4px}#berlayar-summary-modal .bs-head h2{font-size:18px}#berlayar-summary-modal .bs-room-tabs{padding:3px 8px}#berlayar-summary-modal .bs-body{padding:0 3px 4px;gap:3px}#berlayar-summary-modal .bs-block-tabs{gap:4px}#berlayar-summary-modal .bs-block-tabs button{flex:1 1 28%;min-height:34px;padding:4px 6px;font-size:12px}#berlayar-summary-modal .bs-quota,#berlayar-summary-modal .bs-stats{font-size:12px}#berlayar-summary-modal .bs-unit-info{font-size:12px}}
@@ -77,12 +77,12 @@ function fitGrid(){
   const row=Math.max(1,Math.floor((grid.clientHeight-2)/rows));
   const floorWidth=parseFloat(getComputedStyle(grid.querySelector('th')).width)||10;
   const cellWidth=Math.max(1,(grid.clientWidth-floorWidth-2)/cols);
-  const fullSize=Math.min(15,row-1,(cellWidth-1)/widthRatio);
-  const short=(cellWidth-1)/widthRatio<8 && cellWidth>=5;
+  const fullSize=Math.min(17,row-.5,(cellWidth-1)/widthRatio);
+  const short=(cellWidth-1)/widthRatio<10 && cellWidth>=5;
   compact ||= short;
   grid.classList.toggle('bs-compact',short);
   grid.style.setProperty('--fit-row',row+'px');
-  grid.style.setProperty('--fit-font',Math.max(1,short?Math.min(15,row-1,(cellWidth-1)/shortRatio):fullSize)+'px');
+  grid.style.setProperty('--fit-font',Math.max(1,short?Math.min(17,row-.5,(cellWidth-1)/shortRatio):fullSize)+'px');
  }
  const note=modal.querySelector('.bs-compact-note');
  if(note&&note.hidden===compact){note.hidden=!compact;requestAnimationFrame(fitGrid);}
