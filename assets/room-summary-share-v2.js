@@ -83,10 +83,10 @@ function makeCanvasFromSummary(){
   const cells=[headers,...[...table.querySelectorAll('tbody tr')].map(tr=>[...tr.children].map(td=>({text:td.textContent.trim(),cls:td.className})))];
   cells.forEach((row,j)=>row.forEach((c,k)=>{
    const cell=typeof c==='string'?{text:c,cls:'header'}:c;
-   const bg=cell.cls.includes('taken')?'#f0a4c4':cell.cls.includes('available')?'#9cddba':cell.cls.includes('unverified')?'#cbd2dc':cell.cls.includes('bs-gap')?'#e6eae7':'#e5eee7';
+   const bg=cell.cls.includes('taken')?'#334155':cell.cls.includes('available')?'#ffffff':cell.cls.includes('unverified')?'#cbd2dc':cell.cls.includes('bs-gap')?'#e6eae7':'#e5eee7';
    ctx.fillStyle=bg;ctx.fillRect(left+k*cellW,tableTop+j*rowH,cellW,rowH);
    ctx.strokeStyle='#a9c2b3';ctx.lineWidth=.7;ctx.strokeRect(left+k*cellW,tableTop+j*rowH,cellW,rowH);
-   const tone=cell.cls.includes('taken')?'#651b3c':'#0b4930';
+   const tone=cell.cls.includes('taken')?'#ffffff':'#0f172a';
    drawText(ctx,cell.text, left+(k+.5)*cellW,tableTop+(j+.5)*rowH,cellW-3,k===0?Math.max(9,size-1):size,tone,k===0?800:700,'center');
   }));
  }
