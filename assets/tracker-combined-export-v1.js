@@ -751,7 +751,7 @@ function DailyDropoutHistory({room,history}){
  );
 }
 
-(0,P.createRoot)(document.getElementById(`root`)).render((0,LocalizedJSX.jsx)($d,{publicEditing:!0,apiUrl:`https://berlayar-rise-tracker.rizuanlim.chatgpt.site/api/tracker`}));export{Ud as a,Id as i,Bd as n,Vd as r,Ld as t};
+(0,P.createRoot)(document.getElementById(`root`)).render((0,LocalizedJSX.jsx)($d,{publicEditing:!0,apiUrl:`https://berlayar-rise-tracker.rizuanlim.chatgpt.site/api/tracker`}));export{Ud as a,Id as i,Bd as n,Vd as r,Ld as t,completedQueueProgress};
 function RemainingQuotaEditor({room,units,current,draft,setDraft,busy,onSave,onCancel}) {
  const jsx=LocalizedJSX.jsx, jsxs=LocalizedJSX.jsxs;
  const blocks=[...new Set(units.filter(unit=>unit.room===room).map(unit=>unit.block))].sort();
