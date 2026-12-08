@@ -647,7 +647,13 @@ function datedQueueRecords(room,history){
   const cumulative=Number.isInteger(report?.dropouts)&&report.dropouts>=0&&(queue===null||report.dropouts<=queue)
    ?report.dropouts:null;
   const dailyDropouts=Number.isInteger(report?.dailyDropouts)&&report.dailyDropouts>=0?report.dailyDropouts:null;
-  if(report&&Object.prototype.hasOwnProperty.call(report,'dropouts')&&report.dropouts===null&&queue!==null){
+  // Preserve independently recorded historical selection totals, even where legacy
+  // queue-only/daily-dropout edits have lost the cumulative baseline.
+  const knownQueue=queue??dated?.queue??(Number.isInteger(dated?.selected)&&Number.isInteger(dated?.cumulative)?dated.selected+dated.cumulative:null);
+  if(date<singaporeSelectionDate()&&Number.isInteger(dated?.selected)&&Number.isInteger(knownQueue)&&knownQueue>=dated.selected&&(dated.queue==null||dated.queue===knownQueue)){
+   const verifiedCumulative=knownQueue-dated.selected;
+   records[date]={queue:knownQueue,selected:dated.selected,cumulative:verifiedCumulative};
+  }else if(report&&Object.prototype.hasOwnProperty.call(report,'dropouts')&&report.dropouts===null&&queue!==null){
    records[date]={queue,cumulative:null};
   }else if(dailyDropouts!==null){
    const total=lastKnownCumulative+dailyDropouts;
