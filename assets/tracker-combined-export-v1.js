@@ -822,7 +822,7 @@ function DailyDropoutHistory({room,history,units,state,onSave}){
        cell(editing?'Editing':row.status,'status'),
        cell(editing?h('div',{style:{display:'flex',gap:'6px',flexWrap:'wrap'}},h('button',{type:'button',disabled:saving,onClick:()=>void save(row.date),style:{padding:'7px 10px',borderRadius:'6px',border:'1px solid #47765a',background:'#e0eee4',color:'#173b29',fontWeight:700,cursor:'pointer'}},saving?'Saving…':'Save'),h('button',{type:'button',disabled:saving,onClick:()=>{setEditingDate(null);setError('')}},'Cancel')):h('button',{type:'button',onClick:()=>begin(row),style:{padding:'7px 10px',borderRadius:'6px',border:'1px solid #8ea999',background:'var(--secondary, #edf4ef)',color:'inherit',fontWeight:700,cursor:'pointer'}},'Amend'),'action')
       ]);
-     }))))),
+     })))),
    h('p',{style:{fontSize:'12px',lineHeight:1.5,margin:'10px 0 0'}},'Amending this history changes the shared queue/dropout summary. It does not create or identify individual unit bookings; update unit records separately when the specific flats are known.')
   )
  );
