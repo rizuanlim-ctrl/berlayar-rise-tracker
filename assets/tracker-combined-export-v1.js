@@ -777,6 +777,7 @@ function DailyDropoutHistory({room,history,units,state,onSave}){
   setSaving(true);setError('');setMessage('');
   try{
    if(!state||typeof onSave!=='function')throw Error('The tracker editor is not available. Refresh and try again.');
+   if(String(draft.queue).trim()===''||String(draft.selected).trim()==='')throw Error('Enter both the last queue number and the number selected that day.');
    const queue=Number(draft.queue),selectedToday=Number(draft.selected);
    if(!Number.isInteger(queue)||queue<0)throw Error('Enter a valid last queue number.');
    if(!Number.isInteger(selectedToday)||selectedToday<0)throw Error('Enter the number selected that day.');
