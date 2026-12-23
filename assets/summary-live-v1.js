@@ -1,4 +1,4 @@
-import {n as effective,r as quota,t as races,completedQueueProgress,dailyDropoutRows} from './tracker-combined-export-v1.js?v=20261223-daily-amender-fix1';
+import {n as effective,r as quota,t as races,completedQueueProgress,dailyDropoutRows} from './tracker-combined-export-v1.js?v=20261223-daily-amender-fix2';
 const API='https://berlayar-rise-tracker.rizuanlim.chatgpt.site/api/tracker';
 const rooms=['2R','3R','4R'];let snapshot=null,revision=null,opened=false,activeRoom='2R';let selectedUnit=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
