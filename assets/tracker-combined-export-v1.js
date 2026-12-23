@@ -816,8 +816,8 @@ function DailyDropoutHistory({room,history,units,state,onSave}){
       const editing=editingDate===row.date;
       return h('tr',{key:row.date,style:editing?{background:'rgba(142,169,153,.12)'}:undefined},[
        cell(new Date(row.date+'T00:00:00Z').toLocaleDateString('en-SG',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}),'date'),
-       cell(editing?input('Last queue number',draft.queue,event=>setDraft(old=>({...old,queue:event.currentTarget.value}))):row.queue===null?'Pending':'#'+row.queue,'queue'),
-       cell(editing?input('Selected that day',draft.selected,event=>setDraft(old=>({...old,selected:event.currentTarget.value}))):display(row.selected),'selected'),
+       cell(editing?input('Last queue number',draft.queue,event=>{const value=event.currentTarget.value;setDraft(old=>({...old,queue:value}))}):row.queue===null?'Pending':'#'+row.queue,'queue'),
+       cell(editing?input('Selected that day',draft.selected,event=>{const value=event.currentTarget.value;setDraft(old=>({...old,selected:value}))}):display(row.selected),'selected'),
        cell(editing?'Recalculated':display(row.dropouts),'dropouts'),
        cell(editing?'Recalculated':row.rate===null?'Pending':row.rate.toFixed(1)+'%','rate'),
        cell(editing?'Recalculated':display(row.cumulative),'cumulative'),
