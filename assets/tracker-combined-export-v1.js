@@ -604,6 +604,11 @@ function isSingaporeSelectionDate(date){
  return !!holidays&&Number.isFinite(day.getTime())&&day.toISOString().slice(0,10)===date&&day.getUTCDay()!==0&&day.getUTCDay()!==6&&!holidays.has(date);
 }
 
+// Explicit room-specific dates without selection appointments.
+function noRoomSelection(room,date){
+ return (room==='3R'&&date==='2026-11-06')||(room==='4R'&&date==='2026-12-30');
+}
+
 // Dated source records stay separate from live community bookings and shortlists.
 const DAILY_DROPOUT_RECORDS={
  '2R':{'2026-11-02':{queue:8,selected:5,cumulative:3},'2026-11-03':{queue:16,selected:13,cumulative:3},'2026-11-04':{queue:24,selected:21,cumulative:3},'2026-11-05':{queue:32,selected:29,cumulative:3},'2026-11-06':{queue:35,selected:30,cumulative:5},'2026-11-10':{queue:43,selected:36,cumulative:7},'2026-11-11':{queue:51,selected:42,cumulative:9},'2026-11-12':{queue:59,selected:48,cumulative:11},'2026-11-13':{queue:67,selected:54,cumulative:13},'2026-11-16':{queue:81,selected:67,cumulative:14},'2026-11-17':{queue:96,selected:79,cumulative:17},'2026-11-18':{queue:106,selected:87,cumulative:19},'2026-11-19':{queue:120,selected:99,cumulative:21},'2026-11-20':{queue:134,selected:110,cumulative:24},'2026-11-23':{queue:144,selected:118,cumulative:26},'2026-11-24':{queue:159,selected:131,cumulative:28},'2026-11-25':{queue:169},'2026-12-14':{queue:357,selected:304,cumulative:53},'2026-12-15':{queue:373,selected:318,cumulative:55}},
@@ -637,7 +642,7 @@ function synchronizeQueueCounts(state,now=new Date()){
 function saveDatedQueueReport(state,room,progress,date,now=new Date()){
  if(roomSelectionClosed(room))throw Error("3-Room selection is closed.");
  const today=singaporeSelectionDate(now);
- if(date<'2026-11-02'||date>today||!isSingaporeSelectionDate(date)||(room==='3R'&&date==='2026-11-06'))throw Error('Choose a date with selection appointments for this room type.');
+ if(date<'2026-11-02'||date>today||!isSingaporeSelectionDate(date)||noRoomSelection(room,date))throw Error('Choose a date with selection appointments for this room type.');
  const queue=progress.queue;
  if(!Number.isInteger(queue)||queue<0)throw Error('Enter the last concluded queue number.');
  const manual=state.queueHistory?.[room]||{},records=datedQueueRecords(room,manual);
@@ -657,7 +662,7 @@ function datedQueueRecords(room,history){
  const records={};
  let lastKnownCumulative=0;
  for(const date of [...new Set([...Object.keys(source),...Object.keys(history||{})])].sort()){
-  if(date<'2026-11-02'||!isSingaporeSelectionDate(date)||(roomSelectionClosed(room)&&(date==='2026-11-06'||date>THREE_ROOM_CLOSED_DATE)))continue;
+  if(date<'2026-11-02'||!isSingaporeSelectionDate(date)||noRoomSelection(room,date)||(roomSelectionClosed(room)&&date>THREE_ROOM_CLOSED_DATE))continue;
   const report=history?.[date];
   const dated=source[date];
   const queue=Number.isInteger(report?.queue)&&report.queue>=0?report.queue:null;
@@ -744,7 +749,7 @@ function dailyDropoutRows(room,history,now=new Date(),units){
  const day=new Date('2026-11-02T00:00:00Z');
  for(let date=day.toISOString().slice(0,10);date<=today&&(!roomSelectionClosed(room)||date<=THREE_ROOM_CLOSED_DATE);day.setUTCDate(day.getUTCDate()+1),date=day.toISOString().slice(0,10)){
   if(!isSingaporeSelectionDate(date))continue;
-  if(room==='3R'&&date==='2026-11-06')continue; // No 3-room appointments.
+  if(noRoomSelection(room,date))continue; // No appointments for this room/date.
   // Live progress has no report date. Assign queue numbers only from dated reports.
   const record=records[date];
   const queue=record?.queue??null;
